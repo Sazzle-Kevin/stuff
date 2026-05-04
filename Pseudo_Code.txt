@@ -1,0 +1,48 @@
+1.
+
+Start
+Input the list of student scores into 'student_scores'
+Initialise variable 'scores_total'
+Initialise variable 'score_average'
+Add up values in 'student_scores' into 'scores_total'
+Divide 'scores_total' by number of values in 'student_scores' and input into 'scores_average'
+Output 'scores_average'
+End
+
+
+
+
+2.
+
+Start
+Input number
+int test_number = number
+Initialize prime = true
+Until 'test_number' < 3:
+ Subtract 1 from 'test_number'
+ Divide 'number' by 'test_number'
+ If the number is integer:
+  change 'prime' to false
+If 'prime' is true, print "Prime", else "Not Prime"
+End
+
+
+
+3.
+
+Start
+
+Initialize 'restbetrag'
+Input item of list
+If input is not on list or out of stock (number is 0):
+  Print "Not available" and repeat input
+'restbetrag' = price of input item
+Until 'restbetrag' <= 0:
+ Print 'restbetrag'
+ Input money
+ Subtract money from 'restbetrag'
+Dispense item
+If 'restbetrag' < 0:
+ Multiply 'restbetrag' with -1
+ Give 'restbetrag' as change
+End
