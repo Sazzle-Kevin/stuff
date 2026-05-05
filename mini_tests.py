@@ -1447,15 +1447,15 @@ dic = {"a": 0, "e": 0, "i": 0, "o": 0, "u": 0}
 # print(find_path(file_system, "python"))
 
 
-s = "12345"
+# s = "12345"
 
 
-def sum_digits(s):
+# def sum_digits(s):
 
-    if s == "":
-        return 0
+#         if s == "":
+#             return 0
 
-    return int(s[0]) + sum_digits(s[1:])
+#         return int(s[0]) + sum_digits(s[1:])
 
 
-print(sum_digits(s))
+# print(sum_digits(s))

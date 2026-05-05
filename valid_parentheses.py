@@ -8,23 +8,44 @@ s3 = "(]"
 s4 = "([])"
 
 
-def valid(string):
+# def valid(string):
 
-    dic_starts = {"(": ")", "[": "]", "{": "}"}
-    list_ends = []
+#     dic_starts = {"(": ")", "[": "]", "{": "}"}
+#     list_ends = []
 
-    for s in string:
-        if s in dic_starts:
-            list_ends.append(dic_starts[s])
-        elif s == list_ends[-1]:
-            list_ends.pop()
-        else:
-            return False
+#     for s in string:
+#         if s in dic_starts:
+#             list_ends.append(dic_starts[s])
+#         elif s == list_ends.pop():
+#             print(list_ends)
+#             continue
+#         else:
+#             return False
 
-    if list_ends:
-        return False
-    else:
+#     if list_ends:
+#         return False
+#     else:
+#         return True
+
+
+def valid(s, l=None):
+
+    if s == "" and l == []:
         return True
+
+    if l == None:
+        l = []
+
+    d = {"(": ")", "[": "]", "{": "}"}
+
+    if s[0] in d:
+        l.append(d[s[0]])
+    elif l and s[0] == l[-1]:
+        l.pop()
+    else:
+        return False
+
+    return valid(s[1:], l)
 
 
 print(valid(s1))
