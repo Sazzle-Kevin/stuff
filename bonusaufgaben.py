@@ -113,7 +113,7 @@ print(my_url[: len("http://")] == "http://")
 print("\nAufgabe 13")
 # Filtere die Zahl heraus und wandle sie in ein float um.
 price = "The total is 45.99€."
-print(float(*(x[: x.index("€")] for x in price.split() if "€" in x)))
+print(float("".join((x[: x.index("€")] for x in price.split() if "€" in x))))
 
 # Lists
 colours = ["red", "green", "blue", "yellow"]
