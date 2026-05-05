@@ -78,7 +78,7 @@ print("\nAufgabe 9")
 email = "karl@example.org"
 # Filtere die Domain heraus und weise sie einer neuen Variable zu.
 at = email.find("@")
-domain = email[at + 1 :]
+domain = email[at + 1 :].split(".")[0]
 print(domain)
 
 print("\nAufgabe 10")
@@ -163,7 +163,7 @@ print("\nAufgabe 20")
 string_one = "abrakadabra"
 # Nutze ein Dictionary um die Häufigkeit jedes einzelnen Buchstaben innerhalb "string_one" zu ermitteln.
 # print({x: string_one.count(x) for x in string_one}) # x überschreibt sich immer wenn neues x == altes x
-# print({x: sum(1 for s in string_one if s == x) for x in string_one})
+print({x: sum(1 for s in string_one if s == x) for x in string_one})
 count = {}
 for x in string_one:
     if x in count:
@@ -204,9 +204,9 @@ file_system = {
         "user": {
             "projects": [""],
             "desktop": {
+                "solutions": {"python": ["two_sum"]},
                 "private": {"pictures": ["a.jpg", "b.jpg", "c.jpg"]},
                 "job": {"tasks": ["task_a", "task_b"]},
-                "solutions": {"python": ["two_sum"]},
             },
         }
     }

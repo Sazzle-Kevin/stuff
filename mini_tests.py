@@ -1346,48 +1346,116 @@ dic = {"a": 0, "e": 0, "i": 0, "o": 0, "u": 0}
 
 #### Maze Solver ####
 
-first_maze = [
-    "xxxxxxxxxxx",
-    "xx      xxx",
-    "x xx xxxxxx",
-    "x xx xxx xx",
-    "         xx",
-    "xxxxxxx xxx",
-    "xxxxxxx xxx",
-    "xx        x",
-]
+# first_maze = [
+#     "xxxxxxxxxxx",
+#     "xx      xxx",
+#     "x xx xxxxxx",
+#     "x xx xxx xx",
+#     "         xx",
+#     "xxxxxxx xxx",
+#     "xxxxxxx xxx",
+#     "xx        x",
+# ]
 
-start = {"x": 7, "y": 1}
-end = {"x": 9, "y": 7}
-wall = "x"
-
-
-def maze_solver(maze, start, end, wall, visited=None):
-
-    x, y = start["x"], start["y"]
-
-    if start == end:
-        return [end]
-
-    if visited == None:
-        visited = []
-
-    visited.append(start)
-
-    if y < 0 or x < 0 or y >= len(maze) or x >= len(maze[y]) or maze[y][x] == wall:
-        return None
-
-    directions = [[1, 0], [0, 1], [-1, 0], [0, -1]]
-
-    for d in directions:
-        new_start = {"x": x + d[0], "y": y + d[1]}
-
-        if new_start in visited:
-            continue
-        else:
-            pfad = maze_solver(maze, new_start, end, wall, visited)
-        if pfad:
-            return [start] + pfad
+# start = {"x": 7, "y": 1}
+# end = {"x": 9, "y": 7}
+# wall = "x"
 
 
-print(maze_solver(first_maze, start, end, wall))
+# def maze_solver(maze, start, end, wall, visited=None):
+
+#     x, y = start["x"], start["y"]
+
+#     if start == end:
+#         return [end]
+
+#     if visited == None:
+#         visited = []
+
+#     visited.append(start)
+
+#     if y < 0 or x < 0 or y >= len(maze) or x >= len(maze[y]) or maze[y][x] == wall:
+#         return None
+
+#     directions = [[1, 0], [0, 1], [-1, 0], [0, -1]]
+
+#     for d in directions:
+#         new_start = {"x": x + d[0], "y": y + d[1]}
+
+#         if new_start in visited:
+#             continue
+#         else:
+#             pfad = maze_solver(maze, new_start, end, wall, visited)
+#         if pfad:
+#             return [start] + pfad
+
+
+# print(maze_solver(first_maze, start, end, wall))
+
+
+# def permutations(s, l=None):
+
+#     if l == None:
+#         l = []
+
+#     if t == len(s):
+#         return [t]
+
+#     for x in s:
+#         permutations(s, l)
+
+
+# print(permutations("ab"))
+
+
+# def solve(a, b):
+
+#     if a == 0 or b == 0:
+#         return [a, b]
+
+#     if a >= 2 * b:
+#         a -= 2 * b
+#         solve(a, b)
+
+
+#     if b >= 2 * a:
+#         b = b - 2 * a
+#         solve(a, b)
+
+#     return [a, b]
+
+
+# print(solve(22, 5))
+
+
+# file_system = {"home": {"user": {"desktop": {"projects": {"python": {}}}}}}
+
+
+# def find_path(d, target):
+
+#     if not d:
+#         return ""
+
+#     for x in d:
+#         if x == target:
+#             return target
+#         path = find_path(d[x], target)
+#         if path:
+#             return x + "/" + path
+
+
+# print(find_path(file_system, "python"))
+
+
+s = "12345"
+
+
+def sum_digits(s):
+
+    if s == "":
+        return 0
+
+    return int(s[0]) + sum_digits(s[1:])
+
+
+print(sum_digits(s))
