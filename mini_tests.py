@@ -1459,3 +1459,17 @@ dic = {"a": 0, "e": 0, "i": 0, "o": 0, "u": 0}
 
 
 # print(sum_digits(s))
+
+
+text = "Hallo du kleiner Großer"
+
+
+def reverse_text(s):
+
+    if s == "":
+        return ""
+
+    return s[-1] + reverse_text(s[:-1])
+
+
+print(reverse_text(text))
