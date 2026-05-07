@@ -1282,8 +1282,8 @@ print("\n" * 3)
 # print(count(string))
 
 
-string = "Ein Haus hat vier Wände"
-dic = {"a": 0, "e": 0, "i": 0, "o": 0, "u": 0}
+# string = "Ein Haus hat vier Wände"
+# dic = {"a": 0, "e": 0, "i": 0, "o": 0, "u": 0}
 
 
 # def count(s, d=None):
@@ -1461,15 +1461,41 @@ dic = {"a": 0, "e": 0, "i": 0, "o": 0, "u": 0}
 # print(sum_digits(s))
 
 
-text = "Hallo du kleiner Großer"
+# text = "Hallo du kleiner Großer"
 
 
-def reverse_text(s):
+# def reverse_text(s):
+
+#     if s == "":
+#         return ""
+
+#     return s[-1] + reverse_text(s[:-1])
+
+
+# print(reverse_text(text))
+
+s1 = "aabb"
+
+
+def permutations(s, list=None, text=None):
+
+    if list == None:
+        list = []
+
+    if text == None:
+        text = ""
 
     if s == "":
-        return ""
+        if text not in list:
+            list.append(text)
+            return ""
 
-    return s[-1] + reverse_text(s[:-1])
+    for x in range(len(s)):
+        text = text + s[x]
+        permutations(s[:x] + s[x + 1 :], list, text)
+        text = text[:-1]
+
+    return list
 
 
-print(reverse_text(text))
+print(permutations(s1))
