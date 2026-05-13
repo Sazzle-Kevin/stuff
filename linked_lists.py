@@ -100,6 +100,14 @@ class Bananen_List:
 
         print("None")
 
+    def reverse(self):
+        current = self.head
+
+        if not current.next:
+            return
+        current = current.next
+        reverse()
+
 
 bananen = Bananen_List()
 bananen.append("bananen")
